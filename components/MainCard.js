@@ -17,22 +17,22 @@ export const MainCard = ({
       </h1>
       <p className={styles.description}>{description}</p>
       <Image
-        width="300px"
-        height="300px"
+        width="150"
+        height="150"
         src={`/icons/${iconName}.svg`}
         alt="weatherIcon"
       />
       <h1 className={styles.temperature}>
         {unitSystem == "metric"
-          ? Math.round(weatherData.main.temp)
-          : Math.round(ctoF(weatherData.main.temp))}
+          ? Math.round(weatherData.current_weather.temperature)
+          : Math.round(ctoF(weatherData.current_weather.temperature))}
         °{unitSystem == "metric" ? "C" : "F"}
       </h1>
       <p>
         Feels like{" "}
         {unitSystem == "metric"
-          ? Math.round(weatherData.main.feels_like)
-          : Math.round(ctoF(weatherData.main.feels_like))}
+          ? Math.round(weatherData.hourly.apparent_temperature[0])
+          : Math.round(ctoF(weatherData.hourly.apparent_temperature[0]))}
         °{unitSystem == "metric" ? "C" : "F"}
       </p>
     </div>
